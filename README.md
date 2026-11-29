@@ -11,9 +11,11 @@ An LSPosed module to load SMAPI for Stardew Valley on Android without repacking.
 
 - **免改包注入**：直接针对原版《星露谷物语》（`com.chucklefish.stardewvalley`）运行，无需修改或重打包游戏 APK，保留正版环境与存档路径。
 - **一键切换原版 / SMAPI**：在模块主页开关「启用 SMAPI」，无需卸载重装即可切换模组模式与原版模式。
-- **内置模组管理**：支持直接导入 `.zip` 格式模组包，自动识别 `manifest.json`（兼容单模组包、嵌套目录与多模组整合包），更新时保留原有 `config.json`；支持一键启用/禁用与查看/删除模组。
+- **更新检测**：自动检测 [SMAPI for Android](https://github.com/NRTnarathip/SMAPI-Android-1.6/releases) 与 SMAPIX 最新版本并提示升级。
+- **内置模组管理与配置编辑**：支持导入 `.zip` 格式模组包（兼容单模组、嵌套目录与多模组整合包，更新时保留原有 `config.json`）、搜索过滤、多维度排序、一键启用/禁用与删除，并内置模组 `.json` 配置编辑器（可视化表单与 Raw JSON 双模式）。
 - **模组菜单触控与游标适配**：在第三方 SMAPI 模组菜单（如 Generic Mod Config Menu、CJB Cheats Menu 等）下自动接管触控并显示星露谷官方箭头光标，支持悬停点击、下拉框选择、滑条横拖、垂直滑动与惯性滚动以及长按右键。
-- **日志查看与复制**：内置读取并一键复制 `SMAPI 日志`（`SMAPI-latest.txt`）与`引导日志`（`bootstrap.log`），方便排查模组兼容问题。
+- **日志筛选、复制与一键上传分享**：支持查看与复制完整 `SMAPI 日志`（`SMAPI-latest.txt`）及`引导日志`（`bootstrap.log`），支持按严重级别（错误/警告/信息/调试/追踪）筛选，以及一键上传至 [smapi.io/log](https://smapi.io/log) 并自动缓存相同日志的分享链接。
+- **多语言界面**：默认英文，自动适配简体中文与繁体中文。
 
 ---
 
@@ -44,17 +46,20 @@ An LSPosed module to load SMAPI for Stardew Valley on Android without repacking.
 ## 功能说明
 
 ### 主页
-- 查看当前环境检测状态（游戏版本、LSPosed 框架与作用域、Root 授权状态、SMAPI 核心包状态）。
+- 查看当前环境检测状态（游戏版本、LSPosed 框架与作用域、Root 授权状态、SMAPI 核心包版本与 Build Code）。
 - 「**启用 SMAPI**」开关：开启时注入加载 SMAPI 与模组；关闭时以原版游戏直接启动。
 - 「**SMAPI 核心包**」：随时导入或更换新版本的 `SMAPI-Android-*.zip`。
+- 「**SMAPI 更新检测**」与「**SMAPIX 更新检测**」：检查 GitHub Releases 最新版本并在有更新时直接跳转发布页。
 
 ### 模组
 - 点击「**安装模组 (.zip)**」选取模组压缩包，自动解压到 `Android/data/com.chucklefish.stardewvalley/files/Mods`。
+- 支持按名称、目录、作者或 `UniqueID` 实时搜索，并可按启用状态、名称或修改时间升降序排列。
 - 通过列表右侧开关启用/禁用模组（禁用会按 SMAPI 原生规则将目录重命名为 `.目录名`）。
-- 点击单个模组条目可查看版本、作者、`UniqueID`、目录路径与简介，或执行删除操作。
+- 点击单个模组条目可查看版本、作者、`UniqueID`、目录路径与简介，点击「**编辑配置**」可在表单或源码模式下修改该模组目录下的 `.json` 配置文件（如 `config.json`、`manifest.json`），或执行删除操作。
 
 ### 日志
-- 切换查看 **SMAPI 日志** 与 **引导日志**，支持一键复制全部日志内容反馈排查。
+- 切换查看 **SMAPI 日志** 与 **引导日志**，支持按 **全部 / 错误 / 警告 / 信息 / 调试 / 追踪** 筛选日志行。
+- 支持一键复制完整日志文件，或将 `SMAPI-latest.txt` 一键上传至 [smapi.io/log](https://smapi.io/log) 生成排查分享链接（日志未变化时自动复用缓存链接）。
 
 ---
 
@@ -90,6 +95,6 @@ SMAPIX 已内置官方风格游标与滚动物理适配，仅在当前最顶层�
 ## 致谢与协议
 
 - 作者：[Dszsu](https://github.com/Dszsu) · 源码仓库：[SMAPIX](https://github.com/Dszsu/SMAPIX)
-- 基于 [NRTnarathip 的 SMAPILoader](https://github.com/NRTnarathip/SMAPILoader) 方案演进构建
+- 基于 [NRTnarathip 的 SMAPI Launcher (SMAPI-Android-Launcher)](https://github.com/NRTnarathip/SMAPI-Android-Launcher) 方案演进构建
 - 使用了 `libxposed`、`0Harmony` / `MonoMod`、`Mono.Cecil`、`Miuix` 等开源项目
 - 本项目遵循 [GNU General Public License v3.0](https://github.com/Dszsu/SMAPIX/blob/main/LICENSE) 开源
