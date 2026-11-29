@@ -1,7 +1,7 @@
 # SMAPIX
 
-An LSPosed module to load SMAPI for Stardew Valley on Android without repacking.  
-基于 LSPosed 的安卓《星露谷物语》免改包 SMAPI 加载器。
+An LSPosed module for native-process SMAPI loading in Stardew Valley on Android.  
+基于 LSPosed 的安卓《星露谷物语》原生进程 SMAPI 加载器。
 
 源码仓库：[Dszsu/SMAPIX](https://github.com/Dszsu/SMAPIX)
 
@@ -9,7 +9,7 @@ An LSPosed module to load SMAPI for Stardew Valley on Android without repacking.
 
 ## 特性亮点
 
-- **免改包注入**：直接针对原版《星露谷物语》（`com.chucklefish.stardewvalley`）运行，无需修改或重打包游戏 APK，保留正版环境与存档路径。
+- **原生进程加载**：直接注入正版《星露谷物语》（`com.chucklefish.stardewvalley`）原应用进程加载 SMAPI，无需克隆游戏资源或另起独立包名启动器，完整保留原包名环境、原生入口与存档路径。
 - **一键切换原版 / SMAPI**：在模块主页开关「启用 SMAPI」，无需卸载重装即可切换模组模式与原版模式。
 - **更新检测**：自动检测 [SMAPI for Android](https://github.com/NRTnarathip/SMAPI-Android-1.6/releases) 与 SMAPIX 最新版本并提示升级。
 - **内置模组管理与配置编辑**：支持导入 `.zip` 格式模组包（兼容单模组、嵌套目录与多模组整合包，更新时保留原有 `config.json`）、搜索过滤、多维度排序、一键启用/禁用与删除，并内置模组 `.json` 配置编辑器（可视化表单与 Raw JSON 双模式）。
